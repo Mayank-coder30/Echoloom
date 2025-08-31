@@ -1,8 +1,45 @@
-@import "tailwindcss";
+/* Utility for dark text on light backgrounds */
+.text-dark {
+  color: #232323 !important;
+}
 
+/* Utility for bold Tarif headings */
+.font-tarif-bold {
+  font-family: 'Tarif', serif;
+  font-weight: bold;
+  letter-spacing: 0.02em;
+}
+.reveal-in {
+  opacity: 1 !important;
+  transform: none !important;
+  transition: all 0.7s cubic-bezier(0.4,0,0.2,1) !important;
+}
+.bg-spaceStars {
+  background-image: url('/space-stars-bg.svg');
+  background-size: cover;
+  background-repeat: repeat-y;
+  background-position: center top;
+}
+@import "tailwindcss";
+@import "./tarif-font.css";
+/* Utility for Tarif font */
+.font-tarif {
+  font-family: 'Tarif', serif;
+}
+
+
+/* Refined, light, modern palette */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f9f6f1;
+  --foreground: #232323;
+  --paper: #fffdfa;
+  --paper-shadow: 0 4px 24px 0 rgba(60, 40, 10, 0.10);
+  --accent-pink: #e7a6b6;
+  --accent-stamp: #e2c7a7;
+  --accent-grid: #ece7df;
+  --accent-blue: #b6d6e7;
+  --accent-gold: #f5e6b2;
+  --accent-green: #bfe3c6;
 }
 
 @theme inline {
@@ -19,8 +56,146 @@
   }
 }
 
+
+
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: 'Tarif', 'Pirata One', Arial, Helvetica, sans-serif;
+  font-size: 18px;
+  letter-spacing: 0.01em;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+.bg-echo-paper {
+  background: var(--paper);
+  box-shadow: var(--paper-shadow);
+  border-radius: 18px;
+  border: 1.5px solid #ece7df;
+  position: relative;
+}
+
+.echo-grid {
+  background-image: linear-gradient(var(--accent-grid) 1px, transparent 1px), linear-gradient(90deg, var(--accent-grid) 1px, transparent 1px);
+  background-size: 24px 24px;
+  opacity: 0.25;
+}
+
+.echo-tape {
+  width: 80px;
+  height: 28px;
+  background: repeating-linear-gradient(135deg, #f5e6b2 0 8px, #ece7df 8px 16px);
+  border-radius: 8px 20px 8px 20px/20px 8px 20px 8px;
+  position: absolute;
+  top: -18px;
+  left: 32px;
+  transform: rotate(-8deg);
+  z-index: 2;
+  opacity: 0.7;
+}
+
+.echo-stamp {
+  width: 60px;
+  height: 60px;
+  background: var(--accent-stamp);
+  border-radius: 12px;
+  box-shadow: 2px 4px 12px #e2c7a7a0;
+  position: absolute;
+  right: 24px;
+  top: 32px;
+  transform: rotate(-12deg);
+  z-index: 3;
+  opacity: 0.95;
+}
+
+.echo-flower {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 80px;
+  height: 80px;
+  z-index: 4;
+}
+
+.echo-ribbon {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 80px;
+  height: 80px;
+  z-index: 4;
+}
+
+.font-pirate {
+  font-family: 'Pirata One', cursive, Arial, Helvetica, sans-serif;
+}
+
+.drop-shadow-glowCyan {
+  filter: drop-shadow(0 0 10px #00fff7);
+}
+
+.shadow-glowCyan {
+  box-shadow: 0 0 20px #00fff7;
+}
+
+.shadow-glowPurple {
+  box-shadow: 0 0 20px #a259ff;
+}
+
+.shadow-chest {
+  box-shadow: 0 4px 30px #3e2723;
+}
+
+.bg-pirateMap {
+  background-image: url('/pirate-map-bg.svg');
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+/* Animations */
+@keyframes glow {
+  0%, 100% { text-shadow: 0 0 20px #00fff7, 0 0 40px #a259ff; }
+  50% { text-shadow: 0 0 40px #a259ff, 0 0 80px #00fff7; }
+}
+.animate-glow {
+  animation: glow 2.5s infinite alternate;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-fadeIn {
+  animation: fadeIn 1.2s cubic-bezier(0.4,0,0.2,1) both;
+}
+.delay-200 { animation-delay: 0.2s; }
+.delay-300 { animation-delay: 0.3s; }
+.delay-500 { animation-delay: 0.5s; }
+.delay-700 { animation-delay: 0.7s; }
+
+@keyframes chestLid {
+  0%, 100% { transform: rotateX(0deg); }
+  20% { transform: rotateX(-45deg); }
+  40% { transform: rotateX(0deg); }
+}
+.animate-chestLid {
+  animation: chestLid 3s infinite;
+  transform-origin: bottom center;
+}
+
+@keyframes glowPulse {
+  0%, 100% { opacity: 0.10; }
+  50% { opacity: 0.18; }
+}
+.animate-glowPulse {
+  animation: glowPulse 4s infinite alternate;
+}
+
+@keyframes glowPulse2 {
+  0%, 100% { opacity: 0.10; }
+  50% { opacity: 0.16; }
+}
+.animate-glowPulse2 {
+  animation: glowPulse2 5s infinite alternate;
 }

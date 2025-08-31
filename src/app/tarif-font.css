@@ -1,0 +1,13 @@
+/* Tarif font-face import */
+@font-face {
+  font-family: 'Tarif';
+  src: url('/fonts/Tarif-Regular.woff2') format('woff2'),
+       url('/fonts/Tarif-Regular.woff') format('woff');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+.font-tarif {
+  font-family: 'Tarif', serif;
+}
